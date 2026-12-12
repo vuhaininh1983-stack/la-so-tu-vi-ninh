@@ -1,0 +1,1727 @@
+html_v4 = """<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Muốn Luận - Đoán Đúng Số Tử - Vi | Tác giả Huyền – Vi</title>
+<style>
+  :root {
+    --bg-primary: #160f09;
+    --bg-secondary: #26190f;
+    --bg-card: #332215;
+    --bg-paper: #f9f2e4;
+    --text-gold: #e6ba6a;
+    --text-gold-bright: #ffe09e;
+    --text-light: #f4ead5;
+    --text-dark: #26170b;
+    --accent-red: #9c2627;
+    --accent-jade: #28663a;
+    --border-gold: #b88b4a;
+    --shadow-soft: 0 10px 36px rgba(0, 0, 0, 0.65);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: radial-gradient(circle at top, #2e1f13 0%, #120b06 100%);
+    color: var(--text-light);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    line-height: 1.65;
+  }
+
+  /* HEADER & TOOLBAR */
+  header {
+    background: rgba(18, 11, 6, 0.95);
+    border-bottom: 1px solid var(--border-gold);
+    padding: 12px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand-icon {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+  }
+
+  .brand-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-gold);
+    letter-spacing: 0.4px;
+  }
+
+  .brand-sub {
+    font-size: 0.82rem;
+    color: #c7b69d;
+  }
+
+  .toolbar {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-tool {
+    background: var(--bg-card);
+    color: var(--text-gold);
+    border: 1px solid var(--border-gold);
+    padding: 8px 13px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.88rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.2s ease;
+  }
+
+  .btn-tool:hover, .btn-tool:focus {
+    background: var(--border-gold);
+    color: var(--bg-primary);
+    outline: none;
+  }
+
+  /* MAIN CONTAINER */
+  main {
+    flex: 1;
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 24px 16px 52px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .screen {
+    display: none;
+    animation: fadeIn 0.35s ease forwards;
+  }
+
+  .screen.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* PANELS */
+  .panel {
+    background: var(--bg-secondary);
+    border: 2px solid var(--border-gold);
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: var(--shadow-soft);
+    position: relative;
+  }
+
+  .panel::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 1px solid rgba(184, 139, 74, 0.32);
+    border-radius: 11px;
+    pointer-events: none;
+  }
+
+  h1, h2, h3 {
+    color: var(--text-gold);
+    font-family: Georgia, "Times New Roman", Times, serif;
+  }
+
+  /* WELCOME SCREEN */
+  .hero {
+    text-align: center;
+    padding: 16px 8px;
+  }
+
+  .taiji-wrap {
+    width: 116px;
+    height: 116px;
+    margin: 0 auto 18px;
+    animation: spinSlow 30s linear infinite;
+  }
+
+  @keyframes spinSlow {
+    100% { transform: rotate(360deg); }
+  }
+
+  .hero h1 {
+    font-size: clamp(1.75rem, 4vw, 2.75rem);
+    margin-bottom: 10px;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.85);
+  }
+
+  .author-badge {
+    display: inline-block;
+    background: var(--accent-red);
+    color: #fff;
+    padding: 6px 20px;
+    border-radius: 24px;
+    font-weight: 700;
+    font-size: 0.96rem;
+    letter-spacing: 0.6px;
+    margin-bottom: 18px;
+    border: 1px solid var(--text-gold);
+  }
+
+  .hero p.intro {
+    max-width: 820px;
+    margin: 0 auto 26px;
+    font-size: 1.06rem;
+    color: #e8dcc6;
+  }
+
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 14px;
+    margin-bottom: 28px;
+    text-align: left;
+  }
+
+  .meta-item {
+    background: rgba(20, 13, 7, 0.72);
+    border: 1px solid rgba(184, 139, 74, 0.5);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+
+  .meta-item strong {
+    display: block;
+    color: var(--text-gold);
+    font-size: 0.84rem;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .meta-item span {
+    font-size: 0.95rem;
+    color: var(--text-light);
+  }
+
+  /* BUTTONS */
+  .btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    justify-content: center;
+    margin-top: 22px;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #b83233 0%, #7d191a 100%);
+    color: var(--text-gold-bright);
+    border: 2px solid var(--text-gold);
+    padding: 14px 28px;
+    font-size: 1.06rem;
+    font-weight: 700;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 4px 16px rgba(156, 38, 39, 0.5);
+  }
+
+  .btn-primary:hover, .btn-primary:focus {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(230, 186, 106, 0.45);
+    outline: none;
+  }
+
+  .btn-secondary {
+    background: var(--bg-card);
+    color: var(--text-gold);
+    border: 1px solid var(--border-gold);
+    padding: 14px 24px;
+    font-size: 1.02rem;
+    font-weight: 600;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .btn-secondary:hover, .btn-secondary:focus {
+    background: #473120;
+    outline: none;
+  }
+
+  /* RULES SCREEN */
+  .rules-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    margin: 22px 0;
+  }
+
+  .rule-card {
+    background: rgba(18, 11, 6, 0.72);
+    border-left: 4px solid var(--text-gold);
+    padding: 18px;
+    border-radius: 8px;
+  }
+
+  .rule-card h3 {
+    font-size: 1.12rem;
+    margin-bottom: 8px;
+  }
+
+  /* FORM INPUT SCREEN */
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+    margin: 22px 0;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .form-group label {
+    font-weight: 600;
+    color: var(--text-gold);
+    font-size: 0.96rem;
+  }
+
+  .form-group input, .form-group select {
+    background: #160f09;
+    color: var(--text-light);
+    border: 1px solid var(--border-gold);
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 1rem;
+    width: 100%;
+  }
+
+  .form-group input:focus, .form-group select:focus {
+    outline: 2px solid var(--text-gold-bright);
+    border-color: transparent;
+  }
+
+  .lunar-preview-box {
+    background: rgba(18, 11, 6, 0.85);
+    border: 1px solid var(--border-gold);
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin-top: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .lunar-preview-box strong {
+    color: var(--text-gold-bright);
+    font-size: 1.02rem;
+  }
+
+  .lunar-preview-box span {
+    color: #e8dcc6;
+    font-size: 0.96rem;
+  }
+
+  .error-msg {
+    color: #ff8080;
+    font-size: 0.94rem;
+    margin-top: 12px;
+    text-align: center;
+    min-height: 22px;
+    font-weight: 600;
+  }
+
+  /* RESULT & LA SO SCREEN */
+  .laso-paper {
+    background: var(--bg-paper);
+    color: var(--text-dark);
+    border: 4px double #7a4b1e;
+    border-radius: 12px;
+    padding: 28px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.75);
+  }
+
+  .laso-header {
+    text-align: center;
+    border-bottom: 2px solid #7a4b1e;
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+  }
+
+  .laso-header h2 {
+    color: #801b1c;
+    font-size: 1.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+
+  .laso-header p {
+    color: #4a3219;
+    font-weight: 600;
+  }
+
+  /* 12 CUNG TU VI GRID (4x4 Traditional Layout with Center Thiên Bàn) */
+  .tuvi-board {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(4, minmax(134px, auto));
+    gap: 6px;
+    background: #7a4b1e;
+    border: 3px solid #7a4b1e;
+    margin-bottom: 24px;
+  }
+
+  .cung-cell {
+    background: #fdf9f0;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    font-size: 0.83rem;
+    position: relative;
+  }
+
+  .cung-cell.highlight-menh {
+    background: #ffefd1;
+    box-shadow: inset 0 0 0 2px #9c2627;
+  }
+
+  .cung-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+    border-bottom: 1px dashed #c4a47c;
+    padding-bottom: 3px;
+    margin-bottom: 4px;
+  }
+
+  .cung-chi { color: #5c3a18; }
+  .cung-name { color: #801b1c; text-transform: uppercase; font-size: 0.82rem; }
+  .cung-stars { color: #1a4726; font-weight: 700; line-height: 1.35; }
+  .cung-sub { font-size: 0.76rem; color: #3d2e1e; margin-top: 4px; line-height: 1.32; }
+  .cung-sat { font-size: 0.74rem; color: #8c2323; margin-top: 2px; line-height: 1.28; }
+  .cung-footer {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.72rem;
+    color: #7a4b1e;
+    border-top: 1px dotted #d9c2a3;
+    padding-top: 2px;
+    margin-top: 4px;
+    font-weight: 600;
+  }
+
+  .thien-ban {
+    grid-column: 2 / 4;
+    grid-row: 2 / 4;
+    background: #f5e6c8;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    border: 1px solid #b88b4a;
+  }
+
+  .thien-ban h3 {
+    color: #801b1c;
+    font-size: 1.25rem;
+    margin-bottom: 8px;
+  }
+
+  .thien-ban-info {
+    width: 100%;
+    text-align: left;
+    font-size: 0.89rem;
+    line-height: 1.62;
+    color: #26170b;
+  }
+
+  .thien-ban-info span.lbl {
+    font-weight: 700;
+    color: #6e2c00;
+  }
+
+  /* PHẦN LUẬN GIẢI CHI TIẾT THEO TRÌNH TỰ YÊU CẦU */
+  .luan-giai-section {
+    background: #fffdf9;
+    border: 1px solid #c4a47c;
+    border-radius: 8px;
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+
+  .luan-giai-section h3.main-luan-title {
+    color: #801b1c;
+    border-bottom: 2px solid #801b1c;
+    padding-bottom: 10px;
+    margin-bottom: 18px;
+    font-size: 1.42rem;
+    text-align: center;
+  }
+
+  .luan-block {
+    background: #fdf8ee;
+    border: 1px solid #dec6a4;
+    border-left: 5px solid #801b1c;
+    border-radius: 8px;
+    padding: 18px 20px;
+    margin-bottom: 18px;
+  }
+
+  .luan-block.block-green { border-left-color: #28663a; }
+  .luan-block.block-gold { border-left-color: #b88b4a; }
+  .luan-block.block-blue { border-left-color: #2b547e; }
+  .luan-block.block-purple { border-left-color: #6b3a6e; }
+
+  .luan-block h4 {
+    color: #801b1c;
+    font-size: 1.18rem;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .luan-block p {
+    margin-bottom: 10px;
+    text-align: justify;
+    font-size: 0.99rem;
+    color: #2b1b0e;
+  }
+
+  .luan-block p:last-child {
+    margin-bottom: 0;
+  }
+
+  .candid-note {
+    background: #f6e7cc;
+    border-left: 3px solid #9c2627;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    color: #42250b;
+    margin-top: 10px;
+  }
+
+  .author-seal {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+  }
+
+  .seal-box {
+    border: 3px solid #9c2627;
+    color: #9c2627;
+    padding: 8px 18px;
+    font-family: Georgia, serif;
+    font-weight: 700;
+    text-align: center;
+    border-radius: 6px;
+    transform: rotate(-2deg);
+  }
+
+  /* RESPONSIVE ADJUSTMENTS */
+  @media (max-width: 820px) {
+    .panel { padding: 20px 14px; }
+    .tuvi-board {
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: auto;
+    }
+    .thien-ban {
+      grid-column: 1 / -1;
+      grid-row: 1;
+    }
+    .laso-paper { padding: 16px 12px; }
+    .brand-sub { display: none; }
+  }
+
+  /* PRINT STYLES */
+  @media print {
+    body {
+      background: #fff !important;
+      color: #000 !important;
+    }
+    header, .no-print {
+      display: none !important;
+    }
+    main {
+      max-width: 100%;
+      padding: 0;
+      margin: 0;
+    }
+    .panel {
+      border: none;
+      box-shadow: none;
+      padding: 0;
+      background: #fff;
+    }
+    .panel::before { display: none; }
+    .laso-paper {
+      border: 2px solid #000;
+      box-shadow: none;
+      background: #fff !important;
+      padding: 10px;
+    }
+    .tuvi-board {
+      grid-template-columns: repeat(4, 1fr) !important;
+      page-break-inside: avoid;
+    }
+    .thien-ban {
+      grid-column: 2 / 4 !important;
+      grid-row: 2 / 4 !important;
+    }
+    .luan-block {
+      page-break-inside: avoid;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="no-print">
+  <div class="brand">
+    <svg class="brand-icon" viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r="46" fill="#26190f" stroke="#e6ba6a" stroke-width="4"/>
+      <path d="M50 4 A46 46 0 0 1 50 96 A23 23 0 0 1 50 50 A23 23 0 0 0 50 4 Z" fill="#e6ba6a"/>
+      <circle cx="50" cy="27" r="7" fill="#26190f"/>
+      <circle cx="50" cy="73" r="7" fill="#e6ba6a"/>
+    </svg>
+    <div>
+      <div class="brand-title">MUỐN LUẬN – ĐOÁN ĐÚNG SỐ TỬ - VI</div>
+      <div class="brand-sub">Tác giả: Huyền – Vi | Hệ thống Lập Lá Số &amp; Phán Luận Giải Chuẩn Sách</div>
+    </div>
+  </div>
+  <div class="toolbar">
+    <button type="button" class="btn-tool" id="btnSound" aria-label="Bật tắt âm thanh">🔊 Âm thanh: Bật</button>
+    <button type="button" class="btn-tool" id="btnFullscreen" aria-label="Toàn màn hình">⛶ Toàn màn hình</button>
+    <button type="button" class="btn-tool" id="btnHome" aria-label="Về trang chủ">🏠 Trang chủ</button>
+  </div>
+</header>
+
+<main>
+  <!-- 1. MÀN HÌNH CHÀO MỪNG -->
+  <section id="screen-welcome" class="screen active" aria-labelledby="welcome-heading">
+    <div class="panel hero">
+      <div class="taiji-wrap">
+        <svg viewBox="0 0 120 120" width="120" height="120" aria-hidden="true">
+          <circle cx="60" cy="60" r="56" fill="#160f09" stroke="#e6ba6a" stroke-width="3"/>
+          <circle cx="60" cy="60" r="48" fill="none" stroke="#9c2627" stroke-width="2" stroke-dasharray="6 4"/>
+          <path d="M60 12 A48 48 0 0 1 60 108 A24 24 0 0 1 60 60 A24 24 0 0 0 60 12 Z" fill="#e6ba6a"/>
+          <circle cx="60" cy="36" r="7" fill="#160f09"/>
+          <circle cx="60" cy="84" r="7" fill="#e6ba6a"/>
+        </svg>
+      </div>
+      <h1 id="welcome-heading">MUỐN LUẬN – ĐOÁN ĐÚNG SỐ TỬ - VI</h1>
+      <div class="author-badge">Tác giả Huyền – Vi | Nói rõ – Nói thật – Lời văn bình dân dễ hiểu</div>
+      <p class="intro">
+        Chào mừng bạn đến với hệ thống lập lá số và phán luận giải tương tác theo đúng tinh thần sách <strong>"Muốn luận – đoán đúng số Tử - Vi"</strong> của tác giả <strong>Huyền – Vi</strong>. Bạn chỉ cần nhập đúng <strong>Họ tên, Giới tính, Ngày tháng năm sinh Dương lịch và Giờ sinh</strong>; phần mềm sẽ tự động quy đổi sang lịch Âm chuẩn xác, an toàn bộ 12 cung Tử Vi và trình bày lời luận giải thẳng thắn, chi tiết theo 5 phương diện: <strong>Sức khỏe – Công danh (sự nghiệp) – Tình duyên – Con cái – Gia đạo</strong>.
+      </p>
+
+      <div class="meta-grid">
+        <div class="meta-item">
+          <strong>Tác phẩm &amp; Tác giả</strong>
+          <span>"Muốn luận – đoán đúng số Tử - Vi" – Tác giả Huyền – Vi</span>
+        </div>
+        <div class="meta-item">
+          <strong>Chuyển đổi lịch tự động</strong>
+          <span>Nhập ngày sinh Dương lịch, hệ thống tự tính chính xác ngày tháng năm Âm lịch</span>
+        </div>
+        <div class="meta-item">
+          <strong>Phương pháp luận giải</strong>
+          <span>Bám sát Bảng an sao, Mệnh – Cục, Chính tinh, Cát tinh &amp; Sát tinh trong sách</span>
+        </div>
+        <div class="meta-item">
+          <strong>Trình tự phán giải chuẩn</strong>
+          <span>Sức khỏe ➔ Công danh (sự nghiệp) ➔ Tình duyên ➔ Con cái ➔ Gia đạo</span>
+        </div>
+      </div>
+
+      <div class="btn-group">
+        <button type="button" class="btn-primary" id="btnStartInput">Nhập Thông Tin &amp; Xem Lá Số Ngay ➔</button>
+        <button type="button" class="btn-secondary" id="btnOpenRules">📜 Hướng dẫn Luật Xem Tử Vi</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. MÀN HÌNH HƯỚNG DẪN LUẬT XEM TỬ VI -->
+  <section id="screen-rules" class="screen" aria-labelledby="rules-heading">
+    <div class="panel">
+      <h2 id="rules-heading" style="text-align:center; font-size:1.85rem; margin-bottom:10px;">
+        LUẬT XEM TỬ VI THEO SÁCH "MUỐN LUẬN – ĐOÁN ĐÚNG SỐ TỬ - VI"
+      </h2>
+      <p style="text-align:center; color:#d9c6a8; max-width:800px; margin:0 auto;">
+        Tác giả <strong>Huyền – Vi</strong> viết cuốn sách này với phương châm bình dân, thực tế: <em>"Luận số phải nói rõ cái hay để người ta phát huy, nói thẳng cái dở, cái vất vả để người ta biết đường phòng tránh. Không úp mở, không dọa dẫm, lấy chữ Nhân và chữ Đức làm gốc."</em>
+      </p>
+
+      <div class="rules-list">
+        <div class="rule-card">
+          <h3>1. Lấy đúng Ngày Giờ Sinh Dương Lịch</h3>
+          <p>Bạn chỉ cần nhập ngày tháng năm sinh trên giấy khai sinh (Dương lịch) từ năm 1900 đến 2100 và giờ sinh. Thuật toán Thiên văn Lịch pháp tích hợp sẵn sẽ tự quy đổi ra ngày, tháng, năm Âm lịch (kể cả tháng nhuận) để an sao.</p>
+        </div>
+        <div class="rule-card">
+          <h3>2. Xét gốc Mệnh – Cục &amp; Âm Dương</h3>
+          <p>Tác giả Huyền – Vi coi trọng sự thuận nghịch Âm Dương (Dương Nam Âm Nữ thuận lý; Âm Nam Dương Nữ nghịch lý) cùng mối quan hệ sinh khắc giữa <strong>Bản Mệnh</strong> (cây) và <strong>Cục số</strong> (đất) để biết đường đời thuận lợi hay phải tự thân phấn đấu.</p>
+        </div>
+        <div class="rule-card">
+          <h3>3. Luận đủ Chính Tinh, Cát Tinh &amp; Sát Tinh</h3>
+          <p>Mỗi cung được xét cả sao chính lẫn sao phụ (Tả Hữu, Xương Khúc, Khôi Việt, Lộc Tồn, Kình Đà, Không Kiếp, Hỏa Linh, Hóa Lộc, Hóa Quyền, Hóa Khoa, Hóa Kỵ) để nói đúng thực chất tốt – xấu của từng người.</p>
+        </div>
+        <div class="rule-card">
+          <h3>4. Đọc &amp; In trọn bộ Lá Số</h3>
+          <p>Sau khi bấm lập lá số, bạn sẽ nhận được bàn cờ 12 cung đầy đủ và bài luận giải chi tiết 5 phần. Bạn có thể bấm <strong>In Lá Số</strong> để in ra giấy A4 hoặc lưu về máy dưới dạng tệp văn bản.</p>
+        </div>
+      </div>
+
+      <div class="btn-group">
+        <button type="button" class="btn-primary" id="btnRulesToInput">Bắt đầu nhập thông tin xem số ➔</button>
+        <button type="button" class="btn-secondary" id="btnRulesBack">← Quay lại</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. MÀN HÌNH NHẬP THÔNG TIN NGƯỜI XEM (DƯƠNG LỊCH TỰ TÍNH ÂM LỊCH) -->
+  <section id="screen-input" class="screen" aria-labelledby="input-heading">
+    <div class="panel">
+      <h2 id="input-heading" style="text-align:center; font-size:1.85rem;">NHẬP THÔNG TIN CHÍNH XÁC CỦA NGƯỜI XEM</h2>
+      <p style="text-align:center; color:#d9c6a8; margin-top:6px;">
+        Nhập ngày tháng năm sinh <strong>Dương lịch</strong> — hệ thống tự động tính chính xác <strong>Âm lịch</strong> và an sao theo sách của tác giả <strong>Huyền – Vi</strong>.
+      </p>
+
+      <form id="lasoForm" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="userName">Họ và Tên người xem (*)</label>
+            <input type="text" id="userName" placeholder="Ví dụ: Nguyễn Văn An" required maxlength="60">
+          </div>
+
+          <div class="form-group">
+            <label for="userGender">Giới tính (*)</label>
+            <select id="userGender">
+              <option value="Nam">Nam mạng</option>
+              <option value="Nữ">Nữ mạng</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="solarDay">Ngày sinh Dương lịch (1 – 31)</label>
+            <input type="number" id="solarDay" min="1" max="31" value="15" required>
+          </div>
+
+          <div class="form-group">
+            <label for="solarMonth">Tháng sinh Dương lịch (1 – 12)</label>
+            <select id="solarMonth">
+              <option value="1">Tháng 1 Dương lịch</option>
+              <option value="2">Tháng 2 Dương lịch</option>
+              <option value="3">Tháng 3 Dương lịch</option>
+              <option value="4">Tháng 4 Dương lịch</option>
+              <option value="5">Tháng 5 Dương lịch</option>
+              <option value="6">Tháng 6 Dương lịch</option>
+              <option value="7">Tháng 7 Dương lịch</option>
+              <option value="8" selected>Tháng 8 Dương lịch</option>
+              <option value="9">Tháng 9 Dương lịch</option>
+              <option value="10">Tháng 10 Dương lịch</option>
+              <option value="11">Tháng 11 Dương lịch</option>
+              <option value="12">Tháng 12 Dương lịch</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="solarYear">Năm sinh Dương lịch (1900 – 2100)</label>
+            <input type="number" id="solarYear" min="1900" max="2100" value="1990" required>
+          </div>
+
+          <div class="form-group">
+            <label for="birthHour">Giờ sinh (theo đồng hồ 24h)</label>
+            <select id="birthHour">
+              <option value="0">Giờ Tý (23:00 – 00:59)</option>
+              <option value="1">Giờ Sửu (01:00 – 02:59)</option>
+              <option value="2">Giờ Dần (03:00 – 04:59)</option>
+              <option value="3">Giờ Mão (05:00 – 06:59)</option>
+              <option value="4">Giờ Thìn (07:00 – 08:59)</option>
+              <option value="5">Giờ Tỵ (09:00 – 10:59)</option>
+              <option value="6" selected>Giờ Ngọ (11:00 – 12:59)</option>
+              <option value="7">Giờ Mùi (13:00 – 14:59)</option>
+              <option value="8">Giờ Thân (15:00 – 16:59)</option>
+              <option value="9">Giờ Dậu (17:00 – 18:59)</option>
+              <option value="10">Giờ Tuất (19:00 – 20:59)</option>
+              <option value="11">Giờ Hợi (21:00 – 22:59)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="lunar-preview-box" id="lunarPreviewBox" aria-live="polite">
+          <div>
+            <strong>📅 Quy đổi Âm lịch tự động:</strong>
+            <span id="lunarPreviewText">Đang tính ngày Âm lịch...</span>
+          </div>
+          <div style="font-size:0.88rem; color:#c7b69d;">
+            (Tính chuẩn theo múi giờ Việt Nam UTC+7)
+          </div>
+        </div>
+
+        <div class="error-msg" id="formError" role="alert"></div>
+
+        <div class="btn-group">
+          <button type="submit" class="btn-primary">Lập Lá Số &amp; Xem Luận Giải Chi Tiết ➔</button>
+          <button type="button" class="btn-secondary" id="btnInputBack">← Quay lại</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- 4. MÀN HÌNH TỔNG KẾT & LÁ SỐ HOÀN CHỈNH -->
+  <section id="screen-result" class="screen" aria-labelledby="result-heading">
+    <div class="panel" style="padding:20px;">
+      <div class="btn-group no-print" style="margin-top:0; margin-bottom:20px;">
+        <button type="button" class="btn-primary" id="btnPrint">🖨️ In Lá Số &amp; Bản Luận Giải</button>
+        <button type="button" class="btn-secondary" id="btnDownloadTxt">💾 Tải Bản Luận Giải (.TXT)</button>
+        <button type="button" class="btn-secondary" id="btnRestart">🔄 Xem cho người khác</button>
+      </div>
+
+      <div class="laso-paper" id="printableArea">
+        <div class="laso-header">
+          <h2 id="result-heading">LÁ SỐ TỬ VI &amp; BẢN PHÁN LUẬN GIẢI CHI TIẾT</h2>
+          <p>Theo sách <em>"Muốn Luận – Đoán Đúng Số Tử - Vi"</em> của tác giả Huyền – Vi</p>
+        </div>
+
+        <!-- BÀN CỜ 12 CUNG TỬ VI -->
+        <div class="tuvi-board" id="tuviBoard" aria-label="Bản đồ 12 cung Tử Vi"></div>
+
+        <!-- PHẦN PHÁN LUẬN CHI TIẾT CỦA TÁC GIẢ HUYỀN - VI -->
+        <div class="luan-giai-section" id="luanGiaiContent"></div>
+
+        <div class="author-seal">
+          <div class="seal-box">
+            TÁC GIẢ HUYỀN – VI<br>
+            <span style="font-size:0.78rem; font-weight:normal;">Đã Khảo Đính &amp; Luận Giải</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+/**
+ * ============================================================================
+ * PHẦN 1: DỮ LIỆU LUẬN GIẢI CHUẨN SÁCH "MUỐN LUẬN - ĐOÁN ĐÚNG SỐ TỬ - VI"
+ * (TÁCH RIÊNG ĐỂ GIÁO VIÊN / NGƯỜI QUẢN LÝ DỄ DÀNG CHỈNH SỬA NỘI DUNG)
+ * ============================================================================
+ */
+const BOOK_INTERPRETATION_DATA = {
+  // Luận giải từng Chính tinh theo đúng 5 mục và giọng văn bình dân, nói rõ, nói thật của Huyền - Vi
+  STARS: {
+    "Tử Vi": {
+      sucKhoe: "Tạng người đĩnh đạc, khung xương vững, sức đề kháng khá tốt nên ít khi đau ốm lặt vặt. Tuy nhiên, người có sao Tử Vi thường hay ôm đồm lo nghĩ việc lớn, dễ bị căng thẳng thần kinh, mất ngủ và đau dạ dày (tỳ vị) do ăn uống thất thường khi bận việc.",
+      congDanh: "Có cốt cách của người làm chủ, làm quản lý hoặc đứng mũi chịu sào. Tính tình đàng hoàng, giữ chữ tín nên đi đến đâu cũng được nể trọng. Hợp nhất với công việc tổ chức, điều hành, giáo dục, hành chính hoặc tự gây dựng cơ nghiệp riêng. Thời trẻ có thể hơi vất vả vì tự mình lo liệu mọi thứ, từ tuổi 32 trở đi công danh mới thực sự vững vàng.",
+      tinhDuyen: "Trong chuyện tình cảm rất chín chắn, không thích kiểu yêu đương bồng bột, hời hợt. Bạn thường chọn người bạn đời hiểu chuyện, biết đối nhân xử thế. Điểm cần nói thật là đôi khi bạn hơi nghiêm túc và tự trọng cao quá mức, ít chịu nhún nhường hay nói lời ngọt ngào nên vợ chồng dễ có lúc lạnh nhạt, cần cởi mở tâm sự nhiều hơn.",
+      conCai: "Đường con cái rõ ràng, con sinh ra thường thông minh, có chí hướng và tính tự lập cao từ nhỏ. Cha mẹ có sao Tử Vi thường đặt kỳ vọng lớn vào con; tác giả khuyên bạn nên làm gương bằng sự điềm đạm, tránh ép buộc con theo khuôn mẫu cứng nhắc kẻo cha con dễ khắc khẩu.",
+      giaDao: "Bạn là trụ cột tinh thần và kinh tế cho gia đình, họ hàng. Gia đạo ban đầu thường phải tự tay gây dựng từ nền móng, ít được nhờ sẵn của cải cha ông, nhưng càng về hậu vận nhà cửa càng khang trang, trên dưới nề nếp, thuận hòa."
+    },
+    "Thiên Cơ": {
+      sucKhoe: "Đầu óc hoạt động liên tục nên dễ suy nhược thần kinh, hay trằn trọc khó ngủ, mỏi mắt hoặc đau mỏi vai gáy. Tạng người thanh mảnh, hệ tiêu hóa nhạy cảm với đồ ăn lạ. Cần giữ thói quen đi bộ buổi tối và hạn chế thức khuya suy tính quá nhiều.",
+      congDanh: "Đầu óc lanh lợi, giỏi tính toán, có tài tham mưu, lập kế hoạch và xử lý tình huống rất nhanh. Hợp với các nghề kỹ thuật, sư phạm, nghiên cứu, tư vấn, kế toán hoặc công nghệ. Nói thẳng: điểm yếu lớn nhất của người Thiên Cơ là hay thay đổi ý định, đứng núi này trông núi nọ; nếu kiên trì bám trụ một nghề thì thành tựu rất bền.",
+      tinhDuyen: "Tình duyên đến tự nhiên qua công việc, học tập hoặc bạn bè giới thiệu. Bạn là người sống tình cảm, biết quan tâm đến suy nghĩ của người thương, nhưng lại hay lo xa những chuyện chưa xảy ra khiến tâm lý tự mệt mỏi. Vợ chồng cần tin tưởng nhau, tránh suy diễn.",
+      conCai: "Đường con cái thuận lợi, con cái lanh lợi, tiếp thu nhanh và có khiếu học hành. Bạn rất hợp làm bạn cùng con, giải thích nhẹ nhàng thì con nghe lời ngay, còn nếu nóng nảy quát mắng thì con dễ bướng bỉnh.",
+      giaDao: "Sống có trước có sau, hay đứng ra lo toan giúp đỡ anh em, người thân khi gặp khó khăn. Trong đời thường có sự thay đổi chỗ ở, chuyển nhà hoặc đi làm ăn xa quê rồi mới ổn định lâu dài."
+    },
+    "Thái Dương": {
+      sucKhoe: "Nguồn năng lượng dồi dào, làm việc nhiệt tình hết mình nhưng cũng vì thế mà dễ hao tổn sức lực. Cần đặc biệt lưu ý giữ gìn đôi mắt (dễ cận, mỏi mắt), huyết áp và tim mạch; không nên làm việc quá sức dưới trời nắng gắt hoặc thức đêm kéo dài.",
+      congDanh: "Tính tình thẳng thắn, quang minh chính đại, ghét sự gian dối, mập mờ. Rất hợp với các ngành giảng dạy, truyền thông, ngoại giao, quản lý, công tác xã hội hoặc kinh doanh minh bạch. Càng làm việc công tâm, giúp ích cho nhiều người thì danh tiếng và vị thế càng lên cao.",
+      tinhDuyen: "Khi yêu rất chân thành, nhiệt huyết và rõ ràng. Người bạn đời thường là người năng động, thẳng tính; vì cả hai đều có cá tính mạnh nên lúc nóng giận dễ nói lời làm tổn thương nhau. Chỉ cần một người biết hạ cái tôi xuống đúng lúc thì hôn nhân rất bền vững.",
+      conCai: "Con cái hoạt bát, mạnh mẽ, sống có trách nhiệm và hay hướng ngoại. Sau này con cái dễ thành đạt ở phương xa, có địa vị xã hội và hiếu thảo với cha mẹ.",
+      giaDao: "Hay gánh vác việc chung của gia đình và dòng họ, đôi khi chịu thiệt thòi về mình để giữ hòa khí cho người thân. Càng sống rộng lượng, bao dung thì gia đạo càng êm ấm, phúc lộc tích tụ cho con cháu."
+    },
+    "Vũ Khúc": {
+      sucKhoe: "Thể chất rắn rỏi, sức chịu đựng tốt, ít ốm đau lặt vặt nhưng một khi đã bệnh thường phát khá nhanh. Cần lưu ý hệ hô hấp (phổi, mũi họng), răng miệng và các chấn thương nhỏ ở tay chân khi lao động, đi lại.",
+      congDanh: "Người thực tế, quyết đoán, nói đi đôi với làm và có duyên rất mạnh với tiền bạc, tài chính, kinh doanh, kỹ thuật hoặc quản lý sản xuất. Bạn thuộc mẫu người tự tay lập nghiệp, không thích dựa dẫm ai; thời trẻ có thể phải bươn chải vất vả nhưng càng về sau tiền bạc càng vững vàng.",
+      tinhDuyen: "Tình cảm chân thật, thủy chung nhưng khô khan, không khéo nói lời hoa mỹ. Nói thật là người Vũ Khúc hay mải mê công việc, kiếm tiền mà vô tình để người bạn đời cảm thấy cô đơn, thiếu sự chia sẻ. Cần dành thời gian quan tâm những điều giản dị trong gia đình.",
+      conCai: "Con cái có tính tự lập cao, cương nghị và biết quý trọng đồng tiền, sức lao động. Cha mẹ nên mềm mỏng, khen ngợi động viên con nhiều hơn là áp đặt kỷ luật quá nghiêm khắc.",
+      giaDao: "Kinh tế gia đình ổn định và ngày càng khá giả nhờ tính cần kiệm, biết tích lũy. Trong nhà nên giữ không khí vui vẻ, cởi mở để vợ chồng, con cái dễ gần gũi tâm sự với nhau."
+    },
+    "Thiên Đồng": {
+      sucKhoe: "Tâm tính hiền hòa, ít để bụng chuyện buồn phiền nên tinh thần thoải mái, ít mắc bệnh hiểm nghèo. Tuy nhiên dễ tăng cân khi bước vào tuổi trung niên, cần chú ý hệ tiêu hóa, đường ruột và thận thủy; nên duy trì tập thể dục đều đặn.",
+      congDanh: "Hợp với các công việc nhẹ nhàng, mang tính phục vụ cộng đồng, giáo dục, văn hóa, nghệ thuật, du lịch, ẩm thực hoặc chăm sóc sức khỏe. Thời trẻ thường thay đổi công việc vài lần để tìm môi trường phù hợp, từ ngoài 35 tuổi trở đi sự nghiệp mới ổn định và an nhàn.",
+      tinhDuyen: "Tâm hồn lãng mạn, giàu cảm xúc, dễ rung động trước sự chân thành. Trong hôn nhân bạn là người biết nhường nhịn, thích cuộc sống gia đình êm đềm, không bon chen hơn thua.",
+      conCai: "Rất có duyên với con trẻ, đường con cái thuận hòa, con cái hiền lành, sống tình cảm và quấn quýt cha mẹ. Mái ấm luôn rộn tiếng cười.",
+      giaDao: "Sống hòa thuận với anh em, hàng xóm láng giềng. Nhờ tính tình hiền hậu, hay giúp người mà khi gia đình gặp chuyện khó khăn thường có người thân hoặc bạn tốt đứng ra đỡ đần."
+    },
+    "Liêm Trinh": {
+      sucKhoe: "Nội lực mạnh mẽ nhưng cơ địa dễ nóng trong người, dễ nổi mẩn ngứa hoặc huyết áp tăng khi gặp áp lực công việc. Nên ăn uống thanh đạm, uống đủ nước, giữ tâm bình tĩnh và tránh nóng nảy.",
+      congDanh: "Người sống có nguyên tắc, kỷ luật cao, làm việc sắc sảo, rõ ràng và có tinh thần trách nhiệm. Rất hợp với ngành luật, hành chính, quản lý, kiểm toán, thanh tra hoặc kỹ thuật chính xác. Nếu giữ vững sự liêm chính, công tâm thì càng lớn tuổi càng có uy tín lớn.",
+      tinhDuyen: "Tình cảm sâu sắc, yêu hết lòng nhưng cũng khá nhạy cảm và hay ghen. Khi đã gắn bó thì rất chung thủy, chỉ cần vợ chồng tin tưởng, thẳng thắn trao đổi mọi việc thì tránh được những hiểu lầm không đáng có.",
+      conCai: "Con cái thông minh, cá tính rõ nét, có năng khiếu nghệ thuật hoặc chuyên môn riêng. Cha mẹ cần rèn cho con tính kỷ luật đi đôi với sự thấu hiểu.",
+      giaDao: "Coi trọng lễ nghĩa, nề nếp gia phong. Giai đoạn đầu lập gia đình có thể gặp thử thách về kinh tế hoặc chỗ ở, nhưng vợ chồng đồng lòng vượt qua thì hậu vận rất sung túc."
+    },
+    "Thiên Phủ": {
+      sucKhoe: "Tạng người phúc hậu, sức khỏe ổn định, có khả năng phục hồi nhanh và ít gặp tai ương lớn. Chỉ cần chú ý điều độ trong ăn uống để tránh dư cân, mỡ máu hoặc các bệnh về đường tiêu hóa.",
+      congDanh: "Có tài quản lý, giữ gìn thành quả và xây dựng nền tảng chắc chắn. Rất hợp với ngành ngân hàng, tài chính, kế toán, quản trị nhân sự, bất động sản hoặc kinh doanh ổn định lâu dài. Không thích mạo hiểm liều lĩnh nhưng làm đến đâu chắc đến đó.",
+      tinhDuyen: "Chín chắn, coi trọng sự an toàn, đàng hoàng và chung thủy trong tình yêu. Người bạn đời thường là người hiền lành, biết vun vén cho tổ ấm gia đình.",
+      conCai: "Con cái ngoan ngoãn, dễ nuôi, lớn lên có cuộc sống đầy đủ và biết giữ gìn uy tín của gia đình.",
+      giaDao: "Gia đạo vững vàng, có duyên với nhà cửa đất đai, kinh tế tích lũy ngày một khá giả. Bạn là người biết cân bằng và chăm lo chu đáo cho cả hai bên nội ngoại."
+    },
+    "Thái Âm": {
+      sucKhoe: "Tâm hồn tinh tế, nhạy cảm nên sức khỏe dễ bị ảnh hưởng bởi thời tiết thay đổi hoặc tâm trạng lo âu. Cần giữ ấm cơ thể, ngủ đủ giấc, chăm sóc tốt hệ thần kinh, nội tiết và thị lực.",
+      congDanh: "Khéo léo, cẩn thận, có óc thẩm mỹ và trực giác tốt. Rất hợp với văn chương, giáo dục, nghệ thuật, tài chính, kế toán, bất động sản hoặc y tế. Làm việc bằng sự tỉ mỉ và kiên nhẫn sẽ gặt hái thành công bền vững.",
+      tinhDuyen: "Sống giàu tình cảm, dịu dàng, biết lắng nghe và sẵn sàng hy sinh vì người mình yêu. Hôn nhân đầm ấm, vợ chồng gắn bó sâu sắc nếu biết chia sẻ buồn vui mỗi ngày.",
+      conCai: "Đường con cái tốt đẹp, con cái thanh tú, hiền thảo, sống tình nghĩa và biết quan tâm đến cha mẹ.",
+      giaDao: "Rất coi trọng mái ấm gia đình, thích chăm chút nhà cửa gọn gàng, sạch đẹp. Về trung và hậu vận thường có nhà đất ổn định, cuộc sống thanh nhàn, êm ấm."
+    },
+    "Tham Lang": {
+      sucKhoe: "Sức sống dồi dào, nhanh nhẹn, thích nghi tốt với môi trường nhưng dễ vì ham vui, giao tiếp nhiều mà ăn ngủ thất thường. Nên tiết chế rượu bia, đồ ăn nhiều dầu mỡ và giữ nếp sinh hoạt điều độ.",
+      congDanh: "Đa tài, khéo ăn nói, giao thiệp rộng và rất nhạy bén với thời cuộc. Rất hợp với kinh doanh, thương mại, ngoại giao, truyền thông, nghệ thuật hoặc dịch vụ. Càng biết tập trung chuyên sâu vào một lĩnh vực chính thì sự nghiệp càng rực rỡ.",
+      tinhDuyen: "Có sức hút tự nhiên trong giao tiếp nên đường tình duyên phong phú, dễ được nhiều người quý mến. Khi đã lập gia đình cần giữ sự chừng mực, thủy chung rõ ràng để tổ ấm luôn bền chặt, tránh phiền phức bên ngoài.",
+      conCai: "Con cái lanh lợi, hoạt bát, giỏi giao tiếp và nhanh nhẹn ngoài xã hội.",
+      giaDao: "Cuộc sống gia đình sôi nổi, nhiều bạn bè khách khứa qua lại. Càng biết tiết kiệm chi tiêu và dành thời gian cho người thân thì hậu vận càng viên mãn."
+    },
+    "Cự Môn": {
+      sucKhoe: "Hay suy nghĩ, phân tích sâu xa nên dễ mệt mỏi tinh thần hoặc gặp các vấn đề về cổ họng, thanh quản, răng miệng và dạ dày. Nên giữ tinh thần lạc quan, không ôm nỗi buồn bực vào lòng.",
+      congDanh: "Có tài ăn nói, lập luận chặt chẽ, nhìn nhận vấn đề thấu đáo. Rất hợp với nghề giáo viên, luật sư, tư vấn, kinh doanh, báo chí hoặc nghiên cứu. Nói thật: người Cự Môn cần rèn sự khéo léo trong lời nói để tránh vạ miệng hoặc tranh cãi không cần thiết với đồng nghiệp.",
+      tinhDuyen: "Trong tình cảm thẳng thắn, chân thành nhưng đôi khi lời nói sắc sảo, bộc trực dễ làm nửa kia chạnh lòng. Học cách nói lời dịu dàng, khích lệ sẽ giúp tình duyên êm đẹp, hạnh phúc.",
+      conCai: "Con cái thông minh, lanh lợi, có chính kiến rõ ràng từ nhỏ. Cha mẹ nên kiên nhẫn phân tích đúng sai thay vì áp đặt.",
+      giaDao: "Gia đạo cần sự nhường nhịn trong lời ăn tiếng nói hằng ngày để tránh hiểu lầm vặt vãnh. Khi vợ chồng đã thấu hiểu tính nhau thì sống rất thủy chung, gắn bó."
+    },
+    "Thiên Tướng": {
+      sucKhoe: "Thể trạng cân đối, biết tự chăm sóc bản thân nên sức khỏe khá ổn định. Chú ý giữ gìn làn da, hệ bài tiết và cân bằng giữa công việc với thời gian nghỉ ngơi.",
+      congDanh: "Người trung hậu, trọng chữ tín, làm việc có trách nhiệm và công bằng. Rất hợp làm quản lý nhân sự, trợ lý đắc lực, giáo dục, y tế, hành chính công hoặc dịch vụ cộng đồng. Đi đến đâu cũng dễ được cấp trên tin cậy và đồng nghiệp quý mến.",
+      tinhDuyen: "Chân thành, đàng hoàng, yêu thương có trách nhiệm. Thường tìm được người bạn đời tương xứng, biết cùng nhau gánh vác việc nhà và giữ gìn thể diện cho nhau.",
+      conCai: "Con cái lễ phép, sống có kỷ luật, biết kính trên nhường dưới và nghe lời cha mẹ.",
+      giaDao: "Gia đình hòa thuận, anh em họ hàng yêu quý vì tính cách ngay thẳng, hay đứng ra giúp đỡ người thân lúc hoạn nạn."
+    },
+    "Thiên Lương": {
+      sucKhoe: "Có phúc tinh che chở nên khi ốm đau thường gặp thầy gặp thuốc, nhanh hồi phục. Tuy nhiên hay lo lắng cho người thân nên dễ mệt mỏi thần kinh và đau dạ dày nhẹ, cần giữ tâm thanh thản.",
+      congDanh: "Tâm địa hiền lành, thích làm việc thiện, thích hướng dẫn và truyền đạt kinh nghiệm cho người khác. Rất hợp với nghề thầy giáo, thầy thuốc, công tác xã hội, tư vấn tâm lý hoặc quản lý chuyên môn. Làm nghề bằng cái Tâm thì danh tiếng bền lâu.",
+      tinhDuyen: "Tình cảm sâu nặng, thủy chung, coi trọng nghĩa tình vợ chồng hơn vật chất. Cuộc sống hôn nhân càng về sau càng gắn bó khăng khít, nương tựa vào nhau.",
+      conCai: "Con cái hiền thảo, sống có đạo đức, biết quan tâm phụng dưỡng cha mẹ khi về già.",
+      giaDao: "Gia phong nề nếp, dòng họ có truyền thống hướng thiện. Bản thân là người giữ hòa khí và kết nối tình cảm giữa các thành viên trong gia đình."
+    },
+    "Thất Sát": {
+      sucKhoe: "Sức chịu đựng bền bỉ, nghị lực mạnh mẽ nhưng dễ gặp chấn thương nhẹ, xây xát hoặc căng thẳng thần kinh do làm việc cường độ cao. Cần cẩn thận khi tham gia giao thông và rèn luyện thể thao vừa sức.",
+      congDanh: "Bản lĩnh tiên phong, dám nghĩ dám làm, không ngại khó khăn thử thách. Rất hợp với kinh doanh độc lập, kỹ thuật, lực lượng vũ trang, quản lý dự án hoặc khai phá lĩnh vực mới. Nói thẳng: đường công danh của bạn không bằng phẳng mà lên xuống rõ rệt, càng kiên cường vượt qua thử thách càng thành công lớn.",
+      tinhDuyen: "Yêu ghét rõ ràng, quyết đoán trong tình cảm. Vì tính cách mạnh mẽ và hơi nóng nảy nên cần học cách lắng nghe, nhường nhịn người bạn đời để gia đình luôn êm ấm.",
+      conCai: "Con cái mạnh mẽ, cá tính tự lập cao, có ý chí vươn lên trong cuộc sống. Cha mẹ nên tôn trọng sở trường riêng của con.",
+      giaDao: "Tự tay lập nghiệp, ít nhờ vả được người thân. Càng biết tiết chế tính nóng nảy thì gia đạo càng vững vàng, kinh tế ngày một sung túc."
+    },
+    "Phá Quân": {
+      sucKhoe: "Năng động, ít chịu ngồi yên nên dễ hao tổn thể lực. Cần chú ý giấc ngủ, hệ tiêu hóa và tránh làm việc quá sức kéo dài gây suy nhược cơ thể.",
+      congDanh: "Người có óc sáng tạo, thích đổi mới, không chịu đi theo lối mòn cũ kỹ. Hợp với các ngành cải tiến kỹ thuật, thiết kế, kinh doanh tự do, xây dựng hoặc mở hướng đi mới. Cuộc đời thường có bước ngoặt thay đổi nghề nghiệp hoặc nơi làm việc trước khi gặt hái thành quả lớn.",
+      tinhDuyen: "Tình cảm nồng nhiệt, chân thành nhưng tâm trạng đôi khi thay đổi nhanh. Cần sự kiên nhẫn, bao dung từ cả hai phía để đi đường dài hạnh phúc.",
+      conCai: "Con cái lanh lợi, cá tính độc lập, thích khám phá học hỏi cái mới.",
+      giaDao: "Thời trẻ thường đi xa quê hương hoặc tự lập sớm, tự tay xây dựng cơ ngơi từ đầu. Từ trung vận trở đi cuộc sống dần ổn định, vững chắc."
+    }
+  }
+};
+
+/**
+ * ============================================================================
+ * PHẦN 2: THUẬT TOÁN CHUYỂN ĐỔI DƯƠNG LỊCH ➔ ÂM LỊCH CHUẨN XÁC (1900 – 2100)
+ * Tích hợp đầy đủ thiên văn lịch pháp Việt Nam (Múi giờ UTC+7)
+ * ============================================================================
+ */
+const LunarCalendar = (function() {
+  const PI = Math.PI;
+
+  function INT(d) {
+    return Math.floor(d);
+  }
+
+  function jdFromDate(dd, mm, yy) {
+    const a = INT((14 - mm) / 12);
+    const y = yy + 4800 - a;
+    const m = mm + 12 * a - 3;
+    let jd = dd + INT((153 * m + 2) / 5) + 365 * y + INT(y / 4) - INT(y / 100) + INT(y / 400) - 32045;
+    if (jd < 2299161) {
+      jd = dd + INT((153 * m + 2) / 5) + 365 * y + INT(y / 4) - 32083;
+    }
+    return jd;
+  }
+
+  function NewMoon(k) {
+    const T = k / 1236.85;
+    const T2 = T * T;
+    const T3 = T2 * T;
+    const dr = PI / 180;
+    let Jd1 = 2415020.75933 + 29.53058868 * k + 0.0001178 * T2 - 0.000000155 * T3;
+    Jd1 = Jd1 + 0.00033 * Math.sin((166.56 + 132.87 * T - 0.009173 * T2) * dr);
+    const M = 359.2242 + 29.10535608 * k - 0.0000333 * T2 - 0.00000347 * T3;
+    const Mpr = 306.0253 + 385.81691806 * k + 0.0107306 * T2 + 0.00001236 * T3;
+    const F = 21.2964 + 390.67050646 * k - 0.0016528 * T2 - 0.00000239 * T3;
+    let C1 = (0.1734 - 0.000393 * T) * Math.sin(M * dr) + 0.0021 * Math.sin(2 * dr * M);
+    C1 = C1 - 0.4068 * Math.sin(Mpr * dr) + 0.0161 * Math.sin(dr * 2 * Mpr);
+    C1 = C1 - 0.0004 * Math.sin(dr * 3 * Mpr);
+    C1 = C1 + 0.0104 * Math.sin(dr * 2 * F) - 0.0051 * Math.sin(dr * (M + Mpr));
+    C1 = C1 - 0.0074 * Math.sin(dr * (M - Mpr)) + 0.0004 * Math.sin(dr * (2 * F + M));
+    C1 = C1 - 0.0004 * Math.sin(dr * (2 * F - M)) - 0.0006 * Math.sin(dr * (2 * F + Mpr));
+    C1 = C1 + 0.0010 * Math.sin(dr * (2 * F - Mpr)) + 0.0005 * Math.sin(dr * (2 * Mpr + M));
+    let deltat;
+    if (T < -11) {
+      deltat = 0.001 + 0.000839 * T + 0.0002261 * T2 - 0.00000845 * T3 - 0.000000081 * T * T3;
+    } else {
+      deltat = -0.000278 + 0.000265 * T + 0.000262 * T2;
+    }
+    return Jd1 + C1 - deltat;
+  }
+
+  function SunLongitude(jdn) {
+    const T = (jdn - 2451545.0) / 36525;
+    const T2 = T * T;
+    const dr = PI / 180;
+    const M = 357.52910 + 35999.05030 * T - 0.0001559 * T2 - 0.00000048 * T * T2;
+    const L0 = 280.46645 + 36000.76983 * T + 0.0003032 * T2;
+    let DL = (1.914600 - 0.004817 * T - 0.000014 * T2) * Math.sin(dr * M);
+    DL = DL + (0.019993 - 0.000101 * T) * Math.sin(dr * 2 * M) + 0.000290 * Math.sin(dr * 3 * M);
+    let L = L0 + DL;
+    L = L * dr;
+    L = L - PI * 2 * (INT(L / (PI * 2)));
+    return L;
+  }
+
+  function getSunLongitude(dayNumber, timeZone) {
+    return INT(SunLongitude(dayNumber - 0.5 - timeZone / 24) / PI * 6);
+  }
+
+  function getNewMoonDay(k, timeZone) {
+    return INT(NewMoon(k) + 0.5 + timeZone / 24);
+  }
+
+  function getLunarMonth11(yy, timeZone) {
+    const off = jdFromDate(31, 12, yy) - 2415021;
+    const k = INT(off / 29.530588853);
+    let nm = getNewMoonDay(k, timeZone);
+    const sunLong = getSunLongitude(nm, timeZone);
+    if (sunLong >= 9) {
+      nm = getNewMoonDay(k - 1, timeZone);
+    }
+    return nm;
+  }
+
+  function getLeapMonthOffset(a11, timeZone) {
+    const k = INT((a11 - 2415021.076998695) / 29.530588853 + 0.5);
+    let last = 0;
+    let i = 1;
+    let arc = getSunLongitude(getNewMoonDay(k + i, timeZone), timeZone);
+    do {
+      last = arc;
+      i++;
+      arc = getSunLongitude(getNewMoonDay(k + i, timeZone), timeZone);
+    } while (arc !== last && i < 14);
+    return i - 1;
+  }
+
+  function convertSolar2Lunar(dd, mm, yy, timeZone = 7) {
+    const dayNumber = jdFromDate(dd, mm, yy);
+    const k = INT((dayNumber - 2415021.076998695) / 29.530588853);
+    let monthStart = getNewMoonDay(k + 1, timeZone);
+    if (monthStart > dayNumber) {
+      monthStart = getNewMoonDay(k, timeZone);
+    }
+    let a11 = getLunarMonth11(yy, timeZone);
+    let b11 = a11;
+    let lunarYear;
+    if (a11 >= monthStart) {
+      lunarYear = yy;
+      a11 = getLunarMonth11(yy - 1, timeZone);
+    } else {
+      lunarYear = yy + 1;
+      b11 = getLunarMonth11(yy + 1, timeZone);
+    }
+    const lunarDay = dayNumber - monthStart + 1;
+    const diff = INT((monthStart - a11) / 29);
+    let lunarLeap = 0;
+    let lunarMonth = diff + 11;
+    if (b11 - a11 > 365) {
+      const leapMonthDiff = getLeapMonthOffset(a11, timeZone);
+      if (diff >= leapMonthDiff) {
+        lunarMonth = diff + 10;
+        if (diff === leapMonthDiff) {
+          lunarLeap = 1;
+        }
+      }
+    }
+    if (lunarMonth > 12) {
+      lunarMonth = lunarMonth - 12;
+    }
+    if (lunarMonth >= 11 && diff < 4) {
+      lunarYear -= 1;
+    }
+    return { day: lunarDay, month: lunarMonth, year: lunarYear, leap: lunarLeap };
+  }
+
+  return { convertSolar2Lunar };
+})();
+
+/**
+ * ============================================================================
+ * PHẦN 3: HỆ THỐNG ÂM THANH WEB AUDIO API (TÍCH HỢP 100% TRONG FILE)
+ * ============================================================================
+ */
+const SoundFX = {
+  enabled: true,
+  ctx: null,
+  init() {
+    if (!this.ctx) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (AudioCtx) this.ctx = new AudioCtx();
+    }
+  },
+  playTone(freq, type, duration, gainVal = 0.12) {
+    if (!this.enabled) return;
+    try {
+      this.init();
+      if (!this.ctx) return;
+      if (this.ctx.state === "suspended") this.ctx.resume();
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+      gain.gain.setValueAtTime(gainVal, this.ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(this.ctx.destination);
+      osc.start();
+      osc.stop(this.ctx.currentTime + duration);
+    } catch (e) {}
+  },
+  click() { this.playTone(540, "sine", 0.08, 0.08); },
+  wrong() {
+    this.playTone(235, "sawtooth", 0.18, 0.1);
+    setTimeout(() => this.playTone(185, "sawtooth", 0.25, 0.1), 140);
+  },
+  gong() {
+    this.playTone(196, "sine", 0.9, 0.18);
+    setTimeout(() => this.playTone(293.66, "sine", 0.7, 0.1), 80);
+  }
+};
+
+/**
+ * ============================================================================
+ * PHẦN 4: THUẬT TOÁN AN SAO CHUẨN SÁCH "MUỐN LUẬN - ĐOÁN ĐÚNG SỐ TỬ - VI"
+ * ============================================================================
+ */
+const CAN = ["Canh", "Tân", "Nhâm", "Quý", "Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ"];
+const CHI = ["Thân", "Dậu", "Tuất", "Hợi", "Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi"];
+const DIA_BAN_CHI = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"];
+const CUNG_NAMES = [
+  "Mệnh", "Phụ Mẫu", "Phúc Đức", "Điền Trạch", "Quan Lộc", "Nô Bộc",
+  "Thiên Di", "Tật Ách", "Tài Bạch", "Tử Tức", "Phu Thê", "Huynh Đệ"
+];
+
+const NAP_AM_60 = [
+  "Hải Trung Kim (Vàng dưới biển)", "Lư Trung Hỏa (Lửa trong lò)", "Đại Lâm Mộc (Cây rừng lớn)",
+  "Lộ Bàng Thổ (Đất ven đường)", "Kiếm Phong Kim (Vàng mũi kiếm)", "Sơn Đầu Hỏa (Lửa trên núi)",
+  "Giản Hạ Thủy (Nước khe suối)", "Thành Đầu Thổ (Đất trên thành)", "Bạch Lạp Kim (Vàng chân nến)",
+  "Dương Liễu Mộc (Cây dương liễu)", "Tuyền Trung Thủy (Nước trong suối)", "Ốc Thượng Thổ (Đất nóc nhà)",
+  "Tích Lịch Hỏa (Lửa sấm chớp)", "Tùng Bách Mộc (Cây tùng bách)", "Trường Lưu Thủy (Nước sông dài)",
+  "Sa Trung Kim (Vàng trong cát)", "Sơn Hạ Hỏa (Lửa chân núi)", "Bình Địa Mộc (Cây đồng bằng)",
+  "Bích Thượng Thổ (Đất vách tường)", "Kim Bạch Kim (Vàng pha bạc)", "Phú Đăng Hỏa (Lửa đèn lớn)",
+  "Thiên Hà Thủy (Nước mưa trên trời)", "Đại Trạch Thổ (Đất đầm lầy)", "Thoa Xuyến Kim (Vàng trang sức)",
+  "Tang Đố Mộc (Cây dâu tằm)", "Đại Khê Thủy (Nước suối lớn)", "Sa Trung Thổ (Đất pha cát)",
+  "Thiên Thượng Hỏa (Lửa mặt trời)", "Thạch Lựu Mộc (Cây thạch lựu)", "Đại Hải Thủy (Nước biển lớn)"
+];
+
+// Bảng an Cục theo Can năm sinh và vị trí Cung Mệnh (chuẩn Tử Vi Đẩu Số)
+function getCucInfo(canName, menhPos) {
+  // Nhóm Can: Giáp/Kỷ=0, Ất/Canh=1, Bính/Tân=2, Đinh/Nhâm=3, Mậu/Quý=4
+  const canGroupMap = {
+    "Giáp": 0, "Kỷ": 0,
+    "Ất": 1, "Canh": 1,
+    "Bính": 2, "Tân": 2,
+    "Đinh": 3, "Nhâm": 3,
+    "Mậu": 4, "Quý": 4
+  };
+  // Nhóm Cung (Cặp Địa Chi): Tý/Sửu=0, Dần/Mão=1, Thìn/Tỵ=2, Ngọ/Mùi=3, Thân/Dậu=4, Tuất/Hợi=5
+  const chiPairMap = [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5];
+  // Ma trận Cục số (2=Thủy, 3=Mộc, 4=Kim, 5=Thổ, 6=Hỏa)
+  const cucMatrix = [
+    [2, 6, 3, 5, 4, 6], // Giáp, Kỷ
+    [6, 5, 4, 3, 2, 5], // Ất, Canh
+    [5, 3, 2, 4, 6, 3], // Bính, Tân
+    [3, 4, 6, 2, 5, 4], // Đinh, Nhâm
+    [4, 2, 5, 6, 3, 2]  // Mậu, Quý
+  ];
+  const cucNum = cucMatrix[canGroupMap[canName]][chiPairMap[menhPos]];
+  const cucDetail = {
+    2: { name: "Thủy Nhị Cục", num: 2, hanh: "Thủy" },
+    3: { name: "Mộc Tam Cục", num: 3, hanh: "Mộc" },
+    4: { name: "Kim Tứ Cục", num: 4, hanh: "Kim" },
+    5: { name: "Thổ Ngũ Cục", num: 5, hanh: "Thổ" },
+    6: { name: "Hỏa Lục Cục", num: 6, hanh: "Hỏa" }
+  };
+  return cucDetail[cucNum];
+}
+
+// Bảng tìm vị trí sao Tử Vi chuẩn theo Ngày sinh Âm lịch và Cục số
+function getTuViPosition(lunarDay, cucNum) {
+  let quotient = Math.floor(lunarDay / cucNum);
+  let remainder = lunarDay % cucNum;
+  let pos;
+  if (remainder === 0) {
+    // Khởi từ Dần (2) đếm thuận (quotient - 1) bước
+    pos = (2 + quotient - 1) % 12;
+  } else {
+    const add = cucNum - remainder;
+    const qNext = (lunarDay + add) / cucNum;
+    const basePos = (2 + qNext - 1) % 12;
+    if (add % 2 === 1) {
+      // Số lẻ: lùi (nghịch) add cung
+      pos = ((basePos - add) % 12 + 12) % 12;
+    } else {
+      // Số chẵn: tiến (thuận) add cung
+      pos = (basePos + add) % 12;
+    }
+  }
+  return pos;
+}
+
+function computeTuViChart(user) {
+  const { name, gender, solarDay, solarMonth, solarYear, hour } = user;
+  const lunar = LunarCalendar.convertSolar2Lunar(solarDay, solarMonth, solarYear, 7);
+
+  // Can Chi năm sinh tính theo Năm Âm lịch
+  const canIndex = lunar.year % 10;
+  const chiIndex = lunar.year % 12;
+  const canName = CAN[canIndex];
+  const chiName = CHI[chiIndex];
+  const canChiYear = `${canName} ${chiName}`;
+
+  const isDuongCan = ["Giáp", "Bính", "Mậu", "Canh", "Nhâm"].includes(canName);
+  const amDuongText = (isDuongCan ? "Dương " : "Âm ") + gender;
+  const isThuan = (isDuongCan && gender === "Nam") || (!isDuongCan && gender === "Nữ");
+
+  const sexagenaryIdx = ((lunar.year - 1924) % 60 + 60) % 60;
+  const napAmFull = NAP_AM_60[Math.floor(sexagenaryIdx / 2)];
+  const menhHanhMatch = napAmFull.match(/(Kim|Mộc|Thủy|Hỏa|Thổ)/);
+  const menhHanh = menhHanhMatch ? menhHanhMatch[1] : "Thổ";
+
+  // Cung Mệnh: Khởi từ Dần (2), thuận đến tháng Âm, nghịch đến giờ sinh
+  const menhPos = ((2 + (lunar.month - 1) - hour) % 12 + 12) % 12;
+  // Cung Thân: Khởi từ Dần (2), thuận đến tháng Âm, thuận đến giờ sinh
+  const thanPos = ((2 + (lunar.month - 1) + hour) % 12 + 12) % 12;
+
+  const cucObj = getCucInfo(canName, menhPos);
+
+  const sinhMap = { "Kim": "Thủy", "Thủy": "Mộc", "Mộc": "Hỏa", "Hỏa": "Thổ", "Thổ": "Kim" };
+  let menhCucRelation = "";
+  if (menhHanh === cucObj.hanh) {
+    menhCucRelation = `Bản Mệnh (${menhHanh}) và Cục (${cucObj.hanh}) cùng hành hòa hợp: Tính cách và hoàn cảnh sống ăn khớp với nhau, ra đời dễ thích nghi, ít gặp cảnh trái ngang.`;
+  } else if (sinhMap[cucObj.hanh] === menhHanh) {
+    menhCucRelation = `Cục (${cucObj.hanh}) sinh cho Bản Mệnh (${menhHanh}): Đây là cách "đất tốt nuôi cây", hoàn cảnh bên ngoài nâng đỡ bản thân, hay gặp thời cơ thuận lợi và có quý nhân giúp sức.`;
+  } else if (sinhMap[menhHanh] === cucObj.hanh) {
+    menhCucRelation = `Bản Mệnh (${menhHanh}) sinh cho Cục (${cucObj.hanh}): Bạn là người sống có trách nhiệm, hay bỏ nhiều tâm sức để lo toan cho công việc và người xung quanh.`;
+  } else if (sinhMap[sinhMap[cucObj.hanh]] === menhHanh) {
+    menhCucRelation = `Cục (${cucObj.hanh}) khắc Bản Mệnh (${menhHanh}): Hoàn cảnh bên ngoài thường đặt ra nhiều thử thách, đòi hỏi bạn phải kiên trì rèn luyện bản lĩnh mới vượt qua được.`;
+  } else {
+    menhCucRelation = `Bản Mệnh (${menhHanh}) khắc Cục (${cucObj.hanh}): Bạn thuộc mẫu người tự lực cánh sinh, không thích dựa dẫm ai, tuy hơi vất vả thời trẻ nhưng càng có tuổi càng tự chủ vững vàng.`;
+  }
+
+  // An sao Tử Vi & Thiên Phủ (đối xứng qua trục Dần-Thân: (4 - tuViPos + 12) % 12)
+  const tuViPos = getTuViPosition(lunar.day, cucObj.num);
+  const thienPhuPos = ((4 - tuViPos) % 12 + 12) % 12;
+
+  const palaces = DIA_BAN_CHI.map((chi, idx) => {
+    const cungOffset = ((menhPos - idx) % 12 + 12) % 12;
+    const step = isThuan ? ((idx - menhPos + 12) % 12) : ((menhPos - idx + 12) % 12);
+    const daiVanStart = cucObj.num + step * 10;
+    return {
+      chi,
+      idx,
+      cungName: CUNG_NAMES[cungOffset],
+      isMenh: idx === menhPos,
+      isThan: idx === thanPos,
+      daiVan: `${daiVanStart}–${daiVanStart + 9}t`,
+      chinhTinh: [],
+      catTinh: [],
+      satTinh: []
+    };
+  });
+
+  // Vòng sao Tử Vi (nghịch)
+  const tuViGroup = [
+    { name: "Tử Vi", offset: 0 },
+    { name: "Thiên Cơ", offset: -1 },
+    { name: "Thái Dương", offset: -3 },
+    { name: "Vũ Khúc", offset: -4 },
+    { name: "Thiên Đồng", offset: -5 },
+    { name: "Liêm Trinh", offset: -8 }
+  ];
+  tuViGroup.forEach(s => {
+    const pos = ((tuViPos + s.offset) % 12 + 12) % 12;
+    palaces[pos].chinhTinh.push(s.name);
+  });
+
+  // Vòng sao Thiên Phủ (thuận)
+  const thienPhuGroup = [
+    { name: "Thiên Phủ", offset: 0 },
+    { name: "Thái Âm", offset: 1 },
+    { name: "Tham Lang", offset: 2 },
+    { name: "Cự Môn", offset: 3 },
+    { name: "Thiên Tướng", offset: 4 },
+    { name: "Thiên Lương", offset: 5 },
+    { name: "Thất Sát", offset: 6 },
+    { name: "Phá Quân", offset: 10 }
+  ];
+  thienPhuGroup.forEach(s => {
+    const pos = ((thienPhuPos + s.offset) % 12 + 12) % 12;
+    palaces[pos].chinhTinh.push(s.name);
+  });
+
+  // An Lục Cát Tinh & Lộc Tồn theo Can năm, Tháng Âm, Giờ sinh
+  const taPhuPos = (4 + (lunar.month - 1)) % 12; // Thìn thuận tháng
+  const huuBatPos = ((10 - (lunar.month - 1)) % 12 + 12) % 12; // Tuất nghịch tháng
+  const vanXuongPos = ((10 - hour) % 12 + 12) % 12; // Tuất nghịch giờ
+  const vanKhucPos = (4 + hour) % 12; // Thìn thuận giờ
+
+  const locTonMap = { "Giáp": 2, "Ất": 3, "Bính": 5, "Đinh": 6, "Mậu": 5, "Kỷ": 6, "Canh": 8, "Tân": 9, "Nhâm": 11, "Quý": 0 };
+  const locTonPos = locTonMap[canName];
+  const kinhDuongPos = (locTonPos + 1) % 12;
+  const daLaPos = ((locTonPos - 1) % 12 + 12) % 12;
+
+  const khoiVietMap = {
+    "Giáp": [1, 7], "Mậu": [1, 7], "Canh": [1, 7],
+    "Ất": [0, 8], "Kỷ": [0, 8],
+    "Bính": [11, 9], "Đinh": [11, 9],
+    "Nhâm": [3, 5], "Quý": [3, 5],
+    "Tân": [6, 2]
+  };
+  const [khoiPos, vietPos] = khoiVietMap[canName];
+
+  // Địa Không & Địa Kiếp theo Giờ sinh (Hợi = 11)
+  const diaKiepPos = (11 + hour) % 12;
+  const diaKhongPos = ((11 - hour) % 12 + 12) % 12;
+
+  palaces[taPhuPos].catTinh.push("Tả Phù");
+  palaces[huuBatPos].catTinh.push("Hữu Bật");
+  palaces[vanXuongPos].catTinh.push("Văn Xương");
+  palaces[vanKhucPos].catTinh.push("Văn Khúc");
+  palaces[locTonPos].catTinh.push("Lộc Tồn");
+  palaces[khoiPos].catTinh.push("Thiên Khôi");
+  palaces[vietPos].catTinh.push("Thiên Việt");
+
+  palaces[kinhDuongPos].satTinh.push("Kình Dương");
+  palaces[daLaPos].satTinh.push("Đà La");
+  palaces[diaKhongPos].satTinh.push("Địa Không");
+  palaces[diaKiepPos].satTinh.push("Địa Kiếp");
+
+  // Tứ Hóa theo Can năm sinh
+  const tuHoaMap = {
+    "Giáp": ["Liêm Trinh", "Phá Quân", "Vũ Khúc", "Thái Dương"],
+    "Ất":   ["Thiên Cơ", "Thiên Lương", "Tử Vi", "Thái Âm"],
+    "Bính": ["Thiên Đồng", "Thiên Cơ", "Văn Xương", "Liêm Trinh"],
+    "Đinh": ["Thái Âm", "Thiên Đồng", "Thiên Cơ", "Cự Môn"],
+    "Mậu":  ["Tham Lang", "Thái Âm", "Hữu Bật", "Thiên Cơ"],
+    "Kỷ":   ["Vũ Khúc", "Tham Lang", "Thiên Lương", "Văn Khúc"],
+    "Canh": ["Thái Dương", "Vũ Khúc", "Thái Âm", "Thiên Đồng"],
+    "Tân":  ["Cự Môn", "Thái Dương", "Văn Khúc", "Văn Xương"],
+    "Nhâm": ["Thiên Lương", "Tử Vi", "Tả Phù", "Vũ Khúc"],
+    "Quý":  ["Phá Quân", "Cự Môn", "Thái Âm", "Tham Lang"]
+  };
+  const [hoaLocStar, hoaQuyenStar, hoaKhoaStar, hoaKyStar] = tuHoaMap[canName];
+  palaces.forEach(p => {
+    const allInPalace = [...p.chinhTinh, ...p.catTinh];
+    if (allInPalace.includes(hoaLocStar)) p.catTinh.push("Hóa Lộc");
+    if (allInPalace.includes(hoaQuyenStar)) p.catTinh.push("Hóa Quyền");
+    if (allInPalace.includes(hoaKhoaStar)) p.catTinh.push("Hóa Khoa");
+    if (allInPalace.includes(hoaKyStar)) p.satTinh.push("Hóa Kỵ");
+  });
+
+  const menhPalace = palaces[menhPos];
+  const thienDiPos = (menhPos + 6) % 12;
+  const thienDiPalace = palaces[thienDiPos];
+  const thanPalace = palaces[thanPos];
+
+  let mainStarsForReading = menhPalace.chinhTinh;
+  let isVoChinhDieu = false;
+  if (mainStarsForReading.length === 0) {
+    isVoChinhDieu = true;
+    mainStarsForReading = thienDiPalace.chinhTinh.length > 0 ? thienDiPalace.chinhTinh : ["Thiên Cơ"];
+  }
+
+  return {
+    name,
+    gender,
+    amDuongText,
+    isThuan,
+    solarDay,
+    solarMonth,
+    solarYear,
+    lunar,
+    canChiYear,
+    hourName: DIA_BAN_CHI[hour],
+    napAmFull,
+    menhHanh,
+    cucObj,
+    menhCucRelation,
+    menhPalace,
+    thanPalace,
+    palaces,
+    mainStarsForReading,
+    isVoChinhDieu,
+    tatAchPalace: palaces.find(p => p.cungName === "Tật Ách"),
+    quanLocPalace: palaces.find(p => p.cungName === "Quan Lộc"),
+    taiBachPalace: palaces.find(p => p.cungName === "Tài Bạch"),
+    phuThePalace: palaces.find(p => p.cungName === "Phu Thê"),
+    tuTucPalace: palaces.find(p => p.cungName === "Tử Tức"),
+    dienTrachPalace: palaces.find(p => p.cungName === "Điền Trạch"),
+    phucDucPalace: palaces.find(p => p.cungName === "Phúc Đức")
+  };
+}
+
+/**
+ * ============================================================================
+ * PHẦN 5: ĐIỀU KHIỂN GIAO DIỆN & TỰ ĐỘNG CẬP NHẬT LỊCH ÂM KHI NHẬP
+ * ============================================================================
+ */
+let currentChart = null;
+
+const screens = {
+  welcome: document.getElementById("screen-welcome"),
+  rules: document.getElementById("screen-rules"),
+  input: document.getElementById("screen-input"),
+  result: document.getElementById("screen-result")
+};
+
+function showScreen(screenKey) {
+  Object.values(screens).forEach(s => s.classList.remove("active"));
+  screens[screenKey].classList.add("active");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+document.getElementById("btnStartInput").addEventListener("click", () => {
+  SoundFX.click();
+  showScreen("input");
+  updateLunarPreview();
+});
+
+document.getElementById("btnOpenRules").addEventListener("click", () => {
+  SoundFX.click();
+  showScreen("rules");
+});
+
+document.getElementById("btnRulesToInput").addEventListener("click", () => {
+  SoundFX.click();
+  showScreen("input");
+  updateLunarPreview();
+});
+
+document.getElementById("btnRulesBack").addEventListener("click", () => {
+  SoundFX.click();
+  showScreen("welcome");
+});
+
+document.getElementById("btnInputBack").addEventListener("click", () => {
+  SoundFX.click();
+  showScreen("welcome");
+});
+
+document.getElementById("btnHome").addEventListener("click", () => {
+  SoundFX.click();
+  showScreen("welcome");
+});
+
+document.getElementById("btnRestart").addEventListener("click", () => {
+  SoundFX.click();
+  showScreen("input");
+});
+
+document.getElementById("btnSound").addEventListener("click", function() {
+  SoundFX.enabled = !SoundFX.enabled;
+  this.textContent = SoundFX.enabled ? "🔊 Âm thanh: Bật" : "🔇 Âm thanh: Tắt";
+  if (SoundFX.enabled) SoundFX.click();
+});
+
+document.getElementById("btnFullscreen").addEventListener("click", () => {
+  SoundFX.click();
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen().catch(() => {});
+  } else {
+    document.exitFullscreen().catch(() => {});
+  }
+});
+
+function isValidSolarDate(d, m, y) {
+  if (isNaN(d) || isNaN(m) || isNaN(y)) return false;
+  if (y < 1900 || y > 2100 || m < 1 || m > 12 || d < 1 || d > 31) return false;
+  const testDate = new Date(y, m - 1, d);
+  return testDate.getFullYear() === y && (testDate.getMonth() + 1) === m && testDate.getDate() === d;
+}
+
+function updateLunarPreview() {
+  const d = parseInt(document.getElementById("solarDay").value, 10);
+  const m = parseInt(document.getElementById("solarMonth").value, 10);
+  const y = parseInt(document.getElementById("solarYear").value, 10);
+  const previewEl = document.getElementById("lunarPreviewText");
+
+  if (!isValidSolarDate(d, m, y)) {
+    previewEl.textContent = "Ngày Dương lịch chưa hợp lệ (vui lòng kiểm tra lại ngày/tháng/năm).";
+    return;
+  }
+
+  const lunar = LunarCalendar.convertSolar2Lunar(d, m, y, 7);
+  const canName = CAN[lunar.year % 10];
+  const chiName = CHI[lunar.year % 12];
+  const leapStr = lunar.leap === 1 ? " (tháng nhuận)" : "";
+  previewEl.textContent = `Ngày ${lunar.day} tháng ${lunar.month}${leapStr} năm ${canName} ${chiName} (${lunar.year} Âm lịch)`;
+}
+
+["solarDay", "solarMonth", "solarYear"].forEach(id => {
+  document.getElementById(id).addEventListener("input", updateLunarPreview);
+  document.getElementById(id).addEventListener("change", updateLunarPreview);
+});
+
+document.getElementById("lasoForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const name = document.getElementById("userName").value.trim();
+  const gender = document.getElementById("userGender").value;
+  const solarDay = parseInt(document.getElementById("solarDay").value, 10);
+  const solarMonth = parseInt(document.getElementById("solarMonth").value, 10);
+  const solarYear = parseInt(document.getElementById("solarYear").value, 10);
+  const hour = parseInt(document.getElementById("birthHour").value, 10);
+  const errEl = document.getElementById("formError");
+
+  if (!name) {
+    errEl.textContent = "Xin vui lòng nhập Họ và Tên người xem để tác giả lập lá số.";
+    SoundFX.wrong();
+    return;
+  }
+  if (!isValidSolarDate(solarDay, solarMonth, solarYear)) {
+    errEl.textContent = "Ngày tháng năm sinh Dương lịch không tồn tại trên lịch (ví dụ tháng 2 không có ngày 30). Xin kiểm tra lại.";
+    SoundFX.wrong();
+    return;
+  }
+
+  errEl.textContent = "";
+  currentChart = computeTuViChart({ name, gender, solarDay, solarMonth, solarYear, hour });
+  SoundFX.gong();
+  renderFinalResult();
+});
+
+/**
+ * ============================================================================
+ * PHẦN 6: HIỂN THỊ BÀN CỜ 12 CUNG & LUẬN GIẢI CHI TIẾT 5 MỤC CHUẨN SÁCH
+ * ============================================================================
+ */
+function describePalaceStars(palace) {
+  const parts = [];
+  if (palace.chinhTinh.length > 0) {
+    parts.push(`Chính tinh: <strong>${palace.chinhTinh.join(", ")}</strong>`);
+  } else {
+    parts.push(`<strong>Vô Chính Diệu</strong> (không có sao chính đóng trực tiếp)`);
+  }
+  if (palace.catTinh.length > 0) {
+    parts.push(`sao tốt phò tá: <strong>${palace.catTinh.join(", ")}</strong>`);
+  }
+  if (palace.satTinh.length > 0) {
+    parts.push(`sao thử thách/cản trở: <strong>${palace.satTinh.join(", ")}</strong>`);
+  }
+  return parts.join("; ");
+}
+
+function getPalaceSpecificAdvice(palace, topicType) {
+  const hasCat = palace.catTinh.length > 0;
+  const hasSat = palace.satTinh.length > 0;
+  const cats = palace.catTinh.join(", ");
+  const sats = palace.satTinh.join(", ");
+
+  let extra = "";
+  if (hasCat && !hasSat) {
+    extra = ` Cung này hội tụ được sao tốt (<strong>${cats}</strong>) nên rất thuận lợi, gặp chuyện khó thường có người nâng đỡ hoặc tự vượt qua êm đẹp.`;
+  } else if (!hasCat && hasSat) {
+    extra = ` Cung này có sao thử thách (<strong>${sats}</strong>) đóng trực tiếp nên tác giả Huyền – Vi nói thẳng: phương diện này không tránh khỏi có lúc trắc trở, lo âu hoặc hao tổn công sức, đòi hỏi bạn phải bình tĩnh và cẩn trọng hơn người bình thường.`;
+  } else if (hasCat && hasSat) {
+    extra = ` Cung này vừa có sao tốt (<strong>${cats}</strong>) hỗ trợ, lại vừa có sao thử thách (<strong>${sats}</strong>) đi kèm: nghĩa là trong cái khó vẫn có cái may, tuy phải vất vả va chạm lúc đầu nhưng sau cùng vẫn giữ được thành quả.`;
+  } else {
+    extra = ` Cung này bình hòa, không có nhiều sao biến động mạnh nên tốt hay xấu phần lớn do chính cách sống và sự cố gắng hằng ngày của bạn quyết định.`;
+  }
+  return extra;
+}
+
+function renderFinalResult() {
+  showScreen("result");
+  const c = currentChart;
+  const board = document.getElementById("tuviBoard");
+  board.innerHTML = "";
+
+  const layoutOrder = [
+    5, 6, 7, 8,
+    4, "THIEN_BAN", 9,
+    3, 10,
+    2, 1, 0, 11
+  ];
+
+  const leapText = c.lunar.leap === 1 ? " (nhuận)" : "";
+
+  layoutOrder.forEach(item => {
+    if (item === "THIEN_BAN") {
+      const tb = document.createElement("div");
+      tb.className = "thien-ban";
+      tb.innerHTML = `
+        <h3>THIÊN BÀN LÁ SỐ TỬ VI</h3>
+        <div class="thien-ban-info">
+          <div><span class="lbl">Họ và Tên:</span> ${escapeHtml(c.name)} (${c.amDuongText})</div>
+          <div><span class="lbl">Dương lịch:</span> Ngày ${c.solarDay}/${c.solarMonth}/${c.solarYear}</div>
+          <div><span class="lbl">Âm lịch (tự tính):</span> Ngày ${c.lunar.day} tháng ${c.lunar.month}${leapText} năm ${c.canChiYear} (${c.lunar.year})</div>
+          <div><span class="lbl">Giờ sinh:</span> Giờ ${c.hourName}</div>
+          <div><span class="lbl">Bản Mệnh:</span> ${c.napAmFull}</div>
+          <div><span class="lbl">Cục số:</span> ${c.cucObj.name} (${c.isThuan ? "Thuận lý Âm Dương" : "Nghịch lý Âm Dương"})</div>
+          <div><span class="lbl">An Mệnh – Thân:</span> Mệnh tại ${c.menhPalace.chi} | Thân cư ${c.thanPalace.cungName}</div>
+        </div>
+      `;
+      board.appendChild(tb);
+    } else {
+      const p = c.palaces[item];
+      const cell = document.createElement("div");
+      cell.className = "cung-cell" + (p.isMenh ? " highlight-menh" : "");
+      const thanTag = p.isThan ? " [THÂN]" : "";
+      const chinhText = p.chinhTinh.length > 0 ? p.chinhTinh.join(", ") : "Vô Chính Diệu";
+      const catText = p.catTinh.length > 0 ? `Cát: ${p.catTinh.join(", ")}` : "";
+      const satText = p.satTinh.length > 0 ? `Sát/Kỵ: ${p.satTinh.join(", ")}` : "";
+
+      cell.innerHTML = `
+        <div class="cung-top">
+          <span class="cung-chi">${p.chi}</span>
+          <span class="cung-name">${p.cungName}${thanTag}</span>
+        </div>
+        <div class="cung-stars">${chinhText}</div>
+        <div class="cung-sub">${catText}</div>
+        <div class="cung-sat">${satText}</div>
+        <div class="cung-footer">
+          <span>Đại vận: ${p.daiVan}</span>
+          <span>${p.isMenh ? "★ MỆNH" : ""}</span>
+        </div>
+      `;
+      board.appendChild(cell);
+    }
+  });
+
+  const primaryStar = c.mainStarsForReading[0] || "Thiên Cơ";
+  const secondaryStar = c.mainStarsForReading[1] || null;
+  const mainInfo = BOOK_INTERPRETATION_DATA.STARS[primaryStar] || BOOK_INTERPRETATION_DATA.STARS["Thiên Cơ"];
+  const secInfo = secondaryStar ? BOOK_INTERPRETATION_DATA.STARS[secondaryStar] : null;
+
+  const voChinhDieuExplain = c.isVoChinhDieu
+    ? `Cung Mệnh của bạn đóng tại <strong>${c.menhPalace.chi}</strong> không có Chính tinh tọa thủ trực tiếp (sách gọi là cách <em>Mệnh Vô Chính Diệu</em>). Theo đúng phép luận của tác giả Huyền – Vi, ta mượn bộ sao chính từ cung Thiên Di đối diện chiếu sang là <strong>${c.mainStarsForReading.join(" – ")}</strong> để xem tính nết và vận số. Người Mệnh Vô Chính Diệu thường đầu óc linh hoạt, khéo thích nghi với hoàn cảnh nhưng thời trẻ hay phải bôn ba, tự lập xa nhà.`
+    : `Cung Mệnh của bạn đóng tại <strong>${c.menhPalace.chi}</strong> có Chính tinh <strong>${c.mainStarsForReading.join(" – ")}</strong> tọa thủ trực tiếp, kết hợp với cung Thân cư tại <strong>${c.thanPalace.cungName} (${c.thanPalace.chi})</strong> là nơi định hình hậu vận từ ngoài 30 tuổi trở đi.`;
+
+  const luanContainer = document.getElementById("luanGiaiContent");
+  luanContainer.innerHTML = `
+    <h3 class="main-luan-title">LỜI PHÁN LUẬN GIẢI CHI TIẾT CỦA TÁC GIẢ HUYỀN – VI</h3>
+
+    <div class="luan-block block-gold">
+      <h4>Tổng Quan Căn Cơ Bản Mệnh &amp; Cục Số Của ${escapeHtml(c.name)}</h4>
+      <p>Bạn <strong>${escapeHtml(c.name)}</strong> sinh ngày <strong>${c.solarDay}/${c.solarMonth}/${c.solarYear} Dương lịch</strong>, nhằm <strong>ngày ${c.lunar.day} tháng ${c.lunar.month}${leapText} năm ${c.canChiYear} (${c.lunar.year} Âm lịch)</strong>, giờ <strong>${c.hourName}</strong>, thuộc giới <strong>${c.amDuongText}</strong>.</p>
+      <p>Theo bảng Nạp Âm trong sách, Bản Mệnh của bạn là <strong>${c.napAmFull}</strong>, an tại <strong>${c.cucObj.name}</strong>. ${c.menhCucRelation}</p>
+      <p>${voChinhDieuExplain}</p>
+    </div>
+
+    <div class="luan-block block-green">
+      <h4>1. Về Sức Khỏe (Xem Cung Mệnh tại ${c.menhPalace.chi} &amp; Cung Tật Ách tại ${c.tatAchPalace.chi})</h4>
+      <p>Trên lá số của bạn, cung Tật Ách (cung chủ về bệnh tật, tai ách) đóng tại <strong>${c.tatAchPalace.chi}</strong> có ${describePalaceStars(c.tatAchPalace)}.${getPalaceSpecificAdvice(c.tatAchPalace, "health")}</p>
+      <p>Xét từ gốc Bản Mệnh mang tính chất của sao <strong>${primaryStar}</strong>: ${mainInfo.sucKhoe}${secInfo ? " Ngoài ra, do có thêm sao <strong>" + secondaryStar + "</strong> cùng chiếu nên bạn cũng cần chú ý: " + secInfo.sucKhoe : ""}</p>
+      <div class="candid-note"><strong>Lời dặn thẳng thắn của Huyền – Vi:</strong> Đừng ỷ lại lúc trẻ khỏe mà thức khuya, làm việc quá sức hay ăn uống thất thường. Người có cung Tật Ách như trên chỉ cần giữ giờ giấc sinh hoạt điều độ, bớt lo nghĩ chuyện không đâu và tập thể dục đều đặn thì bệnh tật tự khắc lui.</div>
+    </div>
+
+    <div class="luan-block">
+      <h4>2. Về Công Danh – Sự Nghiệp (Xem Cung Quan Lộc tại ${c.quanLocPalace.chi} &amp; Tài Bạch tại ${c.taiBachPalace.chi})</h4>
+      <p>Cung Quan Lộc (công việc, địa vị) đóng tại <strong>${c.quanLocPalace.chi}</strong> có ${describePalaceStars(c.quanLocPalace)}.${getPalaceSpecificAdvice(c.quanLocPalace, "career")}</p>
+      <p>Cung Tài Bạch (tiền bạc, nguồn thu) đóng tại <strong>${c.taiBachPalace.chi}</strong> có ${describePalaceStars(c.taiBachPalace)}.${getPalaceSpecificAdvice(c.taiBachPalace, "money")}</p>
+      <p>Về năng lực và hướng đi nghề nghiệp theo sao <strong>${primaryStar}</strong>: ${mainInfo.congDanh}${secInfo ? " Kết hợp thêm tính chất của sao <strong>" + secondaryStar + "</strong>: " + secInfo.congDanh : ""}</p>
+      <p>Từ tuổi 30 trở đi, cung Thân của bạn đóng tại <strong>${c.thanPalace.cungName}</strong> cho thấy toàn bộ tâm huyết và nỗ lực thực tế của bạn sẽ dồn mạnh vào phương diện này để gây dựng cơ nghiệp.</p>
+      <div class="candid-note"><strong>Lời dặn thẳng thắn của Huyền – Vi:</strong> Làm ăn chân chính, giữ chữ Tín làm đầu thì bền vững. Nếu trong cung Quan hoặc Tài có sao thử thách (như Kình Dương, Đà La, Không Kiếp, Hóa Kỵ) thì tuyệt đối tránh đầu tư liều lĩnh, vay mượn quá sức hay tin người mù quáng kẻo hao tài tốn của.</div>
+    </div>
+
+    <div class="luan-block block-purple">
+      <h4>3. Về Tình Duyên – Hôn Nhân (Xem Cung Phu Thê tại ${c.phuThePalace.chi})</h4>
+      <p>Cung Phu Thê (đời sống vợ chồng) của bạn đóng tại <strong>${c.phuThePalace.chi}</strong> có ${describePalaceStars(c.phuThePalace)}.${getPalaceSpecificAdvice(c.phuThePalace, "love")}</p>
+      <p>Xét theo tâm tính người cầm tinh sao <strong>${primaryStar}</strong> trong tình cảm: ${mainInfo.tinhDuyen}${secInfo ? " Ảnh hưởng thêm từ sao <strong>" + secondaryStar + "</strong>: " + secInfo.tinhDuyen : ""}</p>
+      <div class="candid-note"><strong>Lời dặn thẳng thắn của Huyền – Vi:</strong> Ở đời không có đôi vợ chồng nào không có lúc va chạm. Muốn giữ hạnh phúc bền lâu thì hai người phải biết nhường nhịn nhau lúc nóng giận, chuyện nhỏ hóa không, không đem cái tôi cá nhân ra hơn thua với người đầu ấp tay gối.</div>
+    </div>
+
+    <div class="luan-block block-blue">
+      <h4>4. Về Đường Con Cái (Xem Cung Tử Tức tại ${c.tuTucPalace.chi})</h4>
+      <p>Cung Tử Tức (con cái) đóng tại <strong>${c.tuTucPalace.chi}</strong> có ${describePalaceStars(c.tuTucPalace)}.${getPalaceSpecificAdvice(c.tuTucPalace, "children")}</p>
+      <p>Về tính cách và cách nuôi dạy con cái theo bộ sao <strong>${primaryStar}</strong>: ${mainInfo.conCai}${secInfo ? " Thêm nét tính cách từ sao <strong>" + secondaryStar + "</strong>: " + secInfo.conCai : ""}</p>
+      <div class="candid-note"><strong>Lời dặn thẳng thắn của Huyền – Vi:</strong> Cha mẹ là tấm gương soi cho con cái. Muốn con nên người, hiếu thảo thì trước hết cha mẹ phải sống nhân hậu, hòa thuận với ông bà hai bên; phúc đức của cha mẹ chính là tài sản lớn nhất để lại cho con.</div>
+    </div>
+
+    <div class="luan-block block-gold">
+      <h4>5. Về Gia Đạo &amp; Phúc Phần (Xem Cung Điền Trạch tại ${c.dienTrachPalace.chi} &amp; Phúc Đức tại ${c.phucDucPalace.chi})</h4>
+      <p>Cung Điền Trạch (nhà cửa, đất đai, tổ ấm) đóng tại <strong>${c.dienTrachPalace.chi}</strong> có ${describePalaceStars(c.dienTrachPalace)}. Cung Phúc Đức (phúc ấm dòng họ, sự thanh thản tâm hồn) đóng tại <strong>${c.phucDucPalace.chi}</strong> có ${describePalaceStars(c.phucDucPalace)}.${getPalaceSpecificAdvice(c.phucDucPalace, "family")}</p>
+      <p>Tổng kết về nếp nhà và hậu vận theo sao <strong>${primaryStar}</strong>: ${mainInfo.giaDao}${secInfo ? " Phối hợp thêm sao <strong>" + secondaryStar + "</strong>: " + secInfo.giaDao : ""}</p>
+      <div class="candid-note"><strong>Lời kết của tác giả Huyền – Vi:</strong> Xem Tử Vi là để hiểu mình, sửa mình. Lá số dù đẹp đến đâu mà ăn ở thiếu đức thì cũng hao hụt; lá số dù gặp nhiều sao vất vả mà biết kiên trì lao động, hiếu kính cha mẹ, hay giúp đỡ người khó khăn thì "Đức năng thắng số", hậu vận ắt được bình an, sung túc.</div>
+    </div>
+  `;
+}
+
+function escapeHtml(str) {
+  return str.replace(/[&<>"']/g, m => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[m]));
+}
+
+document.getElementById("btnPrint").addEventListener("click", () => {
+  SoundFX.click();
+  window.print();
+});
+
+document.getElementById("btnDownloadTxt").addEventListener("click", () => {
+  SoundFX.click();
+  if (!currentChart) return;
+  const leapText = currentChart.lunar.leap === 1 ? " (nhuận)" : "";
+  const textContent = document.getElementById("luanGiaiContent").innerText;
+  const headerTxt = `LÁ SỐ TỬ VI ĐẨU SỐ - TÁC GIẢ HUYỀN VI\n` +
+    `Họ và tên: ${currentChart.name} (${currentChart.amDuongText})\n` +
+    `Ngày sinh Dương lịch: ${currentChart.solarDay}/${currentChart.solarMonth}/${currentChart.solarYear}\n` +
+    `Ngày sinh Âm lịch (tự tính): Ngày ${currentChart.lunar.day} tháng ${currentChart.lunar.month}${leapText} năm ${currentChart.canChiYear} (${currentChart.lunar.year}), giờ ${currentChart.hourName}\n` +
+    `Bản Mệnh: ${currentChart.napAmFull} | Cục số: ${currentChart.cucObj.name}\n` +
+    `====================================================================\n\n`;
+  const blob = new Blob([headerTxt + textContent], { type: "text/plain;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `La_So_Tu_Vi_${currentChart.name.replace(/\s+/g, "_")}.txt`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+});
+
+// Khởi tạo hiển thị lịch âm ngay khi tải trang
+updateLunarPreview();
+</script>
+</body>
+</html>
+"""
+
+with open("Muon_Luan_Doan_Dung_So_Tu_Vi_Huyen_Vi_v4.html", "w", encoding="utf-8") as f:
+    f.write(html_v4)
+
+print("Đã xuất file hoàn chỉnh: Muon_Luan_Doan_Dung_So_Tu_Vi_Huyen_Vi_v4.html")
+
